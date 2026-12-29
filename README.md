@@ -547,3 +547,430 @@ HTML REQUIREMENTS
 - High information density but visually elegant
 - Use professional banking iconography
 - Emphasize orchestration, governance, traceability and human approval throughout the design.
+
+
+==========================================================================================================================================
+
+
+Basel 3.1 Regulatory Change & Bank Impact Intelligence 
+
+Business project concept and POC definition | UK PRA | December 2026 
+
+Purpose: explain the business problem, user journey, inputs, decisions, outcomes and success criteria. This is deliberately not a technical architecture document. 
+
+1. Executive summary 
+
+Banks preparing for Basel 3.1 can access regulatory publications and summaries of changes. The harder task is understanding which changes apply to their own exposures and whether existing internal policies, methodologies and controls address the revised requirements. This project proposes an evidence-led investigation assistant that connects regulatory change intelligence to bank-specific impact assessment. It generates proposed findings for review, not legal conclusions or compliance certification. 
+
+The initial proof of concept focuses on two credit-risk exposure groups: (1) exposures fully and completely secured by mortgages on residential property and (2) exposures to corporates. The wider credit-risk framework remains a potential expansion, not a claim of validated POC coverage. 
+
+2. Business problem and opportunity 
+
+Regulatory documents are extensive and fragmented across operative rules, policy explanations, correspondence tables and supervisory guidance. 
+
+Published comparisons describe rule changes but rarely identify a particular bank’s affected policies, products or controls. 
+
+Policy owners must manually locate requirements, interpret applicability conditions and assemble traceable evidence. 
+
+Regulatory teams need a reviewable change register that distinguishes confirmed evidence from uncertainty. 
+
+Proposed value: reduce manual searching, standardise initial impact triage, provide traceable supporting text, and focus subject-matter experts on the most consequential or uncertain cases. 
+
+3. Scope and exclusions 
+
+Dimension 
+
+POC position 
+
+Authority 
+
+UK Prudential Regulation Authority (PRA) 
+
+Baseline 
+
+Existing UK Basel 3 regulatory requirements at a verified historical date 
+
+Target 
+
+Final UK Basel 3.1 requirements under PS1/26, subject to commencement and applicability 
+
+Credit-risk focus 
+
+Residential mortgage-secured exposures and corporate exposures 
+
+Illustrative depth 
+
+4–6 verified obligation comparisons; 1 synthetic bank; small synthetic portfolio 
+
+Not in POC 
+
+Exhaustive Credit Risk coverage, production regulatory capital engine, automatic compliance approval, policy changes or live confidential bank data 
+
+ 
+
+4. Intended users and decisions 
+
+User 
+
+Question answered 
+
+Regulatory Policy / Compliance 
+
+Which obligations changed, and what is the supporting rule text? 
+
+Credit Risk / Capital Methodology 
+
+Does the change affect the bank’s calculation approach or exposure classification? 
+
+Mortgage / Corporate Product Owner 
+
+Which products and policy sections may need review? 
+
+Risk Controls / Internal Audit 
+
+Which documented controls may require testing or redesign? 
+
+Senior management 
+
+What are the principal potential impacts, uncertainties and proposed next actions? 
+
+ 
+
+5. Business inputs and document roles 
+
+Regulatory evidence 
+
+Historical UK CRR / PRA rule snapshot: authoritative previous requirements, with date and article verified. 
+
+Final PRA rule instrument (PS1/26 Appendix 1): authoritative revised requirements. 
+
+PS1/26 Appendix 3: correspondence between revoked CRR provisions and PRA rules; aids matching. 
+
+PS1/26 Appendix 4: restatement provisions; helps avoid treating non-material redrafting as substantive change. 
+
+PS1/26 policy statement and relevant supervisory statements: explanations and expectations, not substitutes for operative clauses. 
+
+Bank-side evidence 
+
+Existing Credit Risk Policy and Standards (AS IS V01): current documented methodology and standards, subject to bank confirmation. Pages 50–55 are proposed enhancements and must not be treated as implemented. 
+
+Bank regulatory profile: legal entity, jurisdiction, permitted approaches, IRB permissions and product activities. 
+
+Mortgage and corporate portfolio summary: sample exposure balances and relevant attributes such as LTV, ratings, SME status and collateral. 
+
+Optional control register: documented checks, owners, frequency and evidence of execution. Without it, the assistant should not claim operational control effectiveness. 
+
+For the POC, the bank profile and portfolio examples are synthetic. Actual bank-specific conclusions require approved, current bank records. 
+
+6. End-to-end business journey 
+
+1. Choose assessment scope 
+
+User selects the bank and the two exposure categories; the baseline and target regulatory snapshots are displayed. 
+
+2. Establish regulatory changes 
+
+The assistant retrieves old and new provisions, uses official correspondence and identifies potential changes with citations. 
+
+3. Assess applicability 
+
+The assistant checks the bank’s regulatory approach, permissions and portfolio attributes against each rule’s conditions. 
+
+4. Investigate internal alignment 
+
+For applicable changes, the assistant finds relevant policy statements and compares them with revised requirements. 
+
+5. Explain business impact 
+
+The assistant identifies potentially affected portfolios, calculations, processes or documented controls, without inventing quantitative effects. 
+
+6. Recommend and escalate 
+
+Each finding has a proposed action, evidence and PENDING_REVIEW status. Missing facts trigger an uncertainty flag. 
+
+7. Review and export 
+
+A reviewer can inspect both regulatory clauses and bank evidence, then export a proposed change and impact register. 
+
+7. Illustrative business scenarios 
+
+Scenario A: residential mortgage treatment 
+
+A verified Basel 3.1 provision changes how a defined mortgage exposure is assessed. The bank’s historical capital methodology uses an older treatment. The assistant retrieves both regulatory provisions, checks the property and borrower characteristics, finds the relevant internal policy section and flags a potential methodology update. It does not assume every mortgage is affected. 
+
+Scenario B: corporate exposures 
+
+A revised corporate exposure rule includes conditions involving external credit assessments or borrower classification. The assistant checks the bank’s regulatory approach and sample corporate exposures, then examines the documented capital methodology. It may conclude that the policy appears aligned, that a gap requires review, or that more information is needed. 
+
+Scenario C: missing evidence 
+
+A policy does not state how a relevant condition is handled. The assistant reports INSUFFICIENT_EVIDENCE and requests the missing methodology or control evidence. It does not convert absence of evidence into a definitive breach. 
+
+These are illustrative scenarios, not verified findings or assertions about particular risk weights. 
+
+8. Outputs the business will receive 
+
+Output 
+
+What it contains 
+
+Regulatory change register 
+
+Old/new obligation, change classification, explanation and exact sources 
+
+Bank applicability matrix 
+
+Applicable, conditional, not applicable or unknown, with rationale 
+
+Policy gap register 
+
+Relevant policy excerpt, potential alignment or gap, evidence status 
+
+Portfolio relevance summary 
+
+Affected mortgage/corporate groups and attributes requiring review 
+
+Control impact notes 
+
+Potential control implications only where supporting records exist 
+
+Proposed action register 
+
+Suggested action, proposed owner, priority and SME review status 
+
+Executive summary 
+
+Counts of assessed cases, potential impacts, unresolved questions and limitations 
+
+ 
+
+9. Quality standards and human review 
+
+Every substantive regulatory comparison must cite an exact baseline and final source clause. 
+
+A claimed policy gap must cite a relevant internal bank statement and the revised regulatory obligation. 
+
+Correspondence or renumbering alone must not be classified as NEW or REMOVED. 
+
+The assistant must distinguish regulatory text, policy explanation, proposed bank enhancements and actual implemented controls. 
+
+Unknown applicability and missing evidence remain visible; no fabricated quotes or numerical capital impacts. 
+
+All conclusions remain proposed until reviewed by a qualified regulatory SME. 
+
+10. POC success criteria 
+
+Measure 
+
+Target 
+
+Exposure groups 
+
+Both selected categories demonstrated 
+
+Regulatory comparisons 
+
+4–6 manually verified obligation pairs 
+
+Bank evidence 
+
+One policy PDF, one synthetic bank profile, one synthetic portfolio summary 
+
+Outcome diversity 
+
+At least one potential gap, one aligned case, one insufficient-evidence case 
+
+Traceability 
+
+Each material finding links to exact regulatory and internal evidence 
+
+Review governance 
+
+All findings labelled PENDING_REVIEW 
+
+Management experience 
+
+Clear summary and detailed evidence view with export 
+
+ 
+
+11. Value, limitations and next stage 
+
+If successful, the POC proves that an assistant can investigate regulatory changes in the context of a bank’s documented practices rather than merely summarising public rules. It does not prove comprehensive coverage, live portfolio capital impact, operational control effectiveness or regulatory compliance. 
+
+A next phase would expand across credit-risk approaches, onboard current bank policy and control evidence, add SME adjudication, and test against a broader gold-standard set of regulatory comparisons before any production rollout. 
+
+12. Source and document notes 
+
+Project source set: PRA PS1/26 final rules and Appendices 1, 3 and 4; related supervisory statements; the supplied Credit Risk Policy and Standards Basel III AS IS V01. Historical UK applicability and numerical requirements require clause-level verification. This document describes intended business capabilities, not validated regulatory findings. 
+
+
+========================================================================================================================
+
+
+Sanjay, below are the official Bank of England/PRA and Bank for International Settlements (BIS) links for the documents we identified in your SharePoint folder.
+
+I've grouped them by category. Where an exact PDF link isn't confirmed, I've provided the official publication page instead. Those pages contain the relevant document versions.
+
+1. Final UK Basel 3.1 regulatory documents
+
+These are the most important documents for our POC.
+
+Document	Official link
+PS1/26: Implementation of the Basel 3.1 Final Rules	Bank of England, PS1/26
+Appendix 1: Final PRA Rulebook Instrument	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/policy-statement/2026/january/ps126app1.pdf
+Appendix 2: Summary of Purpose of Rules	ps126app2.pdf
+Appendix 3: Corresponding CRR Rules	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/policy-statement/2026/january/ps126app3.pdf
+Appendix 4: CRR Restatement Provisions	ps126app4.pdf
+Appendix 5: Technical Standards Instrument	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/policy-statement/2026/january/ps126app5.pdf
+Final vs Near-final Rules Comparison	Official comparison PDF
+
+Recommendation: Download Appendices 1, 3 and 4 first.
+
+2. Historical and international Basel documents
+SharePoint document	Official link
+201712-standards-basel-iii-finalising-post-crisis-reforms.pdf	BIS: Basel III Finalising Post-crisis Reforms
+basel-framework-full.pdf	https://www.bis.org/basel_framework/
+d424-hlsummary.pdf	BIS: High-level Summary
+ps1723-full_near future Part 1.pdf	PRA PS17/23
+ps924-full_near future Part 2.pdf	PRA PS9/24
+
+Important: The international Basel Framework is not a substitute for the historical UK CRR and PRA rules applicable to a UK bank.
+
+Historical UK legislation: https://www.legislation.gov.uk/eur/2013/575/contents.
+
+3. Credit Risk Standardised Approach: Appendix 6
+SharePoint document	Official link
+ps126app6_credit-risk-standardised-approach-ss.pdf	PRA SS10/13 publication page
+ps126app6_ss1013update-july-2026.pdf	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2026/ss1013.pdf
+ps126app6_ss1013update-may-2020.pdf	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2020/ss1013update-may-2020.pdf
+
+This category is particularly relevant to our residential mortgage and corporate exposure assessments.
+
+4. Residential mortgage underwriting: Appendix 7
+
+The following three files belong to the PRA's buy-to-let mortgage underwriting guidance collection:
+
+ps126app7_ss1316_September 2016.pdf
+ps126app7_ss1316-january-2026-update.pdf
+ps126app7_underwriting-standards-for-buy-to-let-mortgage-contracts-ss.pdf
+
+Official source: https://www.bankofengland.co.uk/prudential-regulation/publication/2016/underwriting-standards-for-buy-to-let-mortgage-contracts-ss
+
+Use the publication page to select the relevant historical or updated version.
+
+5. Definition of Default: Appendix 8
+
+Files:
+
+ps126app8_credit-risk-definition-of-default-supervisory-statement.pdf
+ps126app8_ss324-january-2026-update.pdf
+
+Official source: https://www.bankofengland.co.uk/prudential-regulation/publication/2024/september/credit-risk-definition-of-default-supervisory-statement
+
+6. Internal Ratings-Based Approach: Appendix 9
+
+Files:
+
+ps126app9_credit-risk-internal-ratings-based-approach-supervisory-statement.pdf
+ps126app9_ss424-january-2026-update.pdf
+
+Official source: https://www.bankofengland.co.uk/prudential-regulation/publication/2024/september/credit-risk-internal-ratings-based-approach-supervisory-statement
+
+7. Credit Risk Mitigation: Appendix 10
+
+Files:
+
+ps126app10_credit-risk-mitigation-ss.pdf
+ps126app10_ss1713-january-2026-update.pdf
+ps126app10_ss1713update2-july-2019.pdf
+
+Official source: https://www.bankofengland.co.uk/prudential-regulation/publication/2013/credit-risk-mitigation-ss
+
+8. Market Risk: Appendices 11 and 12
+SharePoint document	Official link
+ps126app11_market-risk-ss.pdf	PRA SS13/13 publication page
+ps126app11_ss1313-january-2026-interim-update_2027.pdf	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2026/ss1313-january-2026-interim-update.pdf
+ps126app11_ss1313-january-2026-update_2028.pdf	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2026/ss1313-january-2026-update.pdf
+ps126app11_ss1313update_November 2020.pdf	https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2020/ss1313update.pdf
+ps126app12_market-risk-ss.pdf	PRA Market Risk supervisory statement collection
+
+For Appendix 12, the link is to the general collection, not a verified exact-file match.
+
+9. Counterparty Credit Risk: Appendix 13
+
+Files:
+
+ps126app13_counterparty-credit-risk-ss.pdf
+ps126app13_ss1213-jan-2022.pdf
+ps126app13_ss1213-january-2026-update.pdf
+
+Official source: https://www.bankofengland.co.uk/prudential-regulation/publication/2013/counterparty-credit-risk-ss
+
+10. Interpretation of EU Guidelines: Appendix 14
+
+Files:
+
+ps126app14_interpretation-of-eu-guidelines-and-recommendations-boe-and-pra-approach-sop.pdf
+ps126app14_low-impact-amendments-finalisation-december-2026.pdf
+ps126app14_sop119-december-2026-update-1.pdf
+
+Official sources:
+
+Bank of England: Interpretation of EU Guidelines and Recommendations
+PRA PS1/26: Appendices and Related Amendments
+
+The exact official PDF corresponding to each December 2026 file has not been independently established.
+
+11. Pillar 2 Capital Methodologies: Appendix 15
+
+Files:
+
+ps126app15_the-pra-methodologies-for-setting-pillar-2-capital_October 2025.pdf
+ps126app15_the-pras-methodologies-for-setting-pillar-2-capital_1 January 2027.pdf
+
+Official source: https://www.bankofengland.co.uk/prudential-regulation/publication/2015/the-pras-methodologies-for-setting-pillar-2-capital
+
+12. Additional Appendices 16–20
+
+For these files, use the official PS1/26 publication page to locate the relevant appendices:
+
+PRA PS1/26: Final Basel 3.1 Rules and Appendices
+
+SharePoint document	Official source
+ps126app16.pdf	PS1/26, Appendix 16
+ps126app17.pdf	PS1/26, Appendix 17
+ps126app18.xlsx	PS1/26, Appendix 18
+ps126app19_ps2725app3_Dec2025.pdf	PS1/26, Appendix 19 / associated PS27/25 material
+ps126app19_ss3415-january-2026-update.pdf	https://www.bankofengland.co.uk/prudential-regulation/publication/2015/guidelines-for-completing-regulatory-reports-ss
+ps126app20.pdf	PS1/26, Appendix 20
+
+These are official publication references, not individually verified direct download URLs.
+
+13. Internal Bank Credit Risk Policy
+
+Your file:
+
+Credit_Risk_Policy_and_Standards_Basel_III_AS_IS_V01.pdf
+
+There is no confirmed public PRA or BIS download link for this document.
+
+It is a bank-specific POC input, not an official regulatory publication.
+
+Keep the copy already available in your project collection.
+
+What should you download for development?
+
+For our Basel 3 vs Basel 3.1 Credit Risk POC, prioritize these documents:
+
+Priority	Document	Purpose
+1	Historical UK CRR provisions	Historical regulatory baseline
+2	PS1/26 Appendix 1	Final Basel 3.1 rules
+3	PS1/26 Appendix 3	Historical-to-revised provision mapping
+4	PS1/26 Appendix 4	Restatement information
+5	PS1/26 Policy Statement	Regulatory rationale
+6	SS10/13	Standardised Approach guidance
+7	SS17/13	Credit Risk Mitigation guidance
+8	Existing Bank Credit Risk Policy	Internal policy-gap assessment
+
+Bottom line: The official links above cover the regulatory document categories identified in your SharePoint collection. For documents with multiple historical versions, select the version applicable to the comparison date rather than automatically using the latest publication.
