@@ -974,3 +974,344 @@ Priority	Document	Purpose
 8	Existing Bank Credit Risk Policy	Internal policy-gap assessment
 
 Bottom line: The official links above cover the regulatory document categories identified in your SharePoint collection. For documents with multiple historical versions, select the version applicable to the comparison date rather than automatically using the latest publication.
+
+
+
+
+
+
+=======================================================================================
+Capgemini AI Gateway: API Reference
+API Type: REST / JSON
+Protocol: HTTPS
+Authentication: Bearer API Key
+
+1. API endpoint
+Property	Value
+Base URL	https://openai.generative.engine.capgemini.com
+LLM inference	POST /v1/responses
+Authentication	Authorization: Bearer YOUR_API_KEY
+Content-Type	application/json
+Accept	application/json
+2. Supported LLM models
+Provider	Example model IDs	Maximum input tokens	Maximum output tokens
+OpenAI	openai.gpt-4o	128,000	16,384
+OpenAI	openai.gpt-5	272,000	128,000
+OpenAI	openai.gpt-5-mini	272,000	128,000
+Anthropic	claude-sonnet-4-5-20250929	200,000	64,000
+Anthropic	claude-opus-4-6	1,000,000	128,000
+Google	gemini-2.5-pro	1,048,576	65,536
+Amazon	amazon.nova-pro-v1:0	300,000	10,000
+Meta	meta.llama3-8b-instruct-v1:0	8,192	8,192
+Additional models are available in the supplied model catalog.
+sharepoint
+
+3. Sample API request
+
+
+curl -X POST \
+  "https://openai.generative.engine.capgemini.com/v1/responses" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "openai.gpt-4o",
+    "input": "Explain Basel 3.1 briefly.",
+    "max_output_tokens": 150,
+    "stream": false
+  }'
+Illustrative response
+
+
+{
+  "id": "resp_example",
+  "object": "response",
+  "status": "completed",
+  "model": "openai.gpt-4o",
+  "output": [
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Basel 3.1 introduces revised banking capital requirements."
+        }
+      ]
+    }
+  ]
+}
+The response is illustrative, not captured from a successful gateway call.
+
+4. Key request parameters
+Parameter	Type	Description
+model	String	LLM model identifier
+input	String / Array	User input
+instructions	String	System-level instructions
+max_output_tokens	Integer	Maximum generated tokens
+temperature	Number	Sampling randomness
+stream	Boolean	Enable streaming
+tools	Array	Function/tool definitions
+tool_choice	String / Object	Tool selection
+text.format	Object	Response formatting configuration
+previous_response_id	String	Reference to an earlier response
+5. Token limits and rate limits
+Input/output limits: Model-specific, as shown above.
+Requests per minute: Not documented.
+Tokens per minute: Not documented.
+Concurrent requests: Not documented.
+Rate limits require confirmation from the gateway administrator.
+
+6. Structured JSON output
+The request schema exposes text.format, function definitions, output_schema, and strict settings.
+
+Status: Structured-output capabilities are indicated, but strict JSON Schema support requires testing against the gateway and selected model.
+
+7. Embedding models
+Model ID	Maximum input tokens	Dimensions
+amazon.titan-embed-text-v1	8,192	1536
+amazon.titan-embed-text-v2:0	8,192	1024, 512, 256
+text-embedding-ada-002	8,191	1536
+text-embedding-3-small	8,191	1536, 1024, 512, 256
+gemini-embedding-001	2,048	3072, 1536, 1024, 512, 256
+text-multilingual-embedding-002	2,048	768, 512, 256
+text-embedding-005	2,048	768, 512, 256
+Seven embedding models are listed in the supplied gateway response.
+sharepoint
+
+Embedding API endpoint: Not provided in the supplied information.
+
+8. Integration considerations
+Store API credentials securely in environment variables or a secrets manager.
+Validate access to each selected model before integration.
+Implement timeouts, retry handling, and HTTP 429 handling.
+Confirm structured JSON support before relying on schema-constrained responses.
+Confirm embedding endpoint details and rate limits.
+Overall status: Authentication format, LLM model catalog, advertised token limits, and embedding catalog are documented. Rate limits, strict structured-output support, and embedding endpoint details remain unverified.
+
+
+
+
+
+Sources
+
+{
+  "ok": true,
+  "data": [
+    {
+      "provider": "bedrock",
+      "name": "amazon.titan-embed-text-v1",
+      "maxInputTokensLength": 8192,
+      "maxInputCharactersLength": 50000,
+      "inputModalities": [
+        "TEXT"
+      ],
+      "dimensions": [
+        1536
+      ],
+      "isAutoTruncateSupported": false,
+      "isTitleSupported": false,
+      "supportedTaskTypes": [
+        "RETRIEVAL_QUERY"
+      ],
+      "inputPrice": 0.1,
+      "deprecationDate": null
+    },
+    {
+      "provider": "bedrock",
+      "name": "amazon.titan-embed-text-v2:0",
+      "maxInputTokensLength": 8192,
+      "maxInputCharactersLength": 50000,
+      "inputModalities": [
+        "TEXT"
+      ],
+      "dimensions": [
+        1024,
+        512,
+        256
+      ],
+      "isAutoTruncateSupported": false,
+      "isTitleSupported": false,
+      "supportedTaskTypes": [
+        "RETRIEVAL_QUERY"
+      ],
+      "inputPrice": 0.02,
+      "deprecationDate": null
+    },
+    {
+      "provider": "openai",
+      "name": "text-embedding-ada-002",
+      "maxInputTokensLength": 8191,
+      "maxInputCharactersLength": null,
+      "inputModalities": [
+        "TEXT"
+      ],
+      "dimensions": [
+        1536
+      ],
+      "isAutoTruncateSupported": false,
+      "isTitleSupported": false,
+      "supportedTaskTypes": [
+        "RETRIEVAL_QUERY"
+      ],
+      "inputPrice": 0.1,
+      "deprecationDate": "2027-04-15"
+    },
+    {
+      "provider": "openai",
+      "name": "text-embedding-3-small",
+      "maxInputTokensLength": 8191,
+      "maxInputCharactersLength": null,
+      "inputModalities": [
+        "TEXT"
+      ],
+      "dimensions": [
+        1536,
+        1024,
+        512,
+        256
+      ],
+      "isAutoTruncateSupported": false,
+      "isTitleSupported": false,
+      "supportedTaskTypes": [
+        "RETRIEVAL_QUERY"
+      ],
+      "inputPrice": 0.02,
+      "deprecationDate": "2027-04-15"
+    },
+    {
+      "provider": "vertexai",
+      "name": "gemini-embedding-001",
+      "maxInputTokensLength": 2048,
+      "maxInputCharactersLength": null,
+      "inputModalities": [
+        "TEXT"
+      ],
+      "dimensions": [
+        3072,
+        1536,
+        1024,
+        512,
+        256
+      ],
+      "isAutoTruncateSupported": true,
+      "isTitleSupported": true,
+      "supportedTaskTypes": [
+        "RETRIEVAL_QUERY",
+        "RETRIEVAL_DOCUMENT",
+        "SEMANTIC_SIMILARITY",
+        "CLASSIFICATION",
+        "CLUSTERING",
+        "QUESTION_ANSWERING",
+        "FACT_VERIFICATION"
+      ],
+      "inputPrice": 0.15,
+      "deprecationDate": "2028-05-14"
+    },
+    {
+      "provider": "vertexai",
+      "name": "text-multilingual-embedding-002",
+      "maxInputTokensLength": 2048,
+      "maxInputCharactersLength": null,
+      "inputModalities": [
+        "TEXT"
+      ],
+      "dimensions": [
+        768,
+        512,
+        256
+      ],
+      "isAutoTruncateSupported": false,
+      "isTitleSupported": true,
+      "supportedTaskTypes": [
+        "RETRIEVAL_QUERY",
+        "RETRIEVAL_DOCUMENT",
+        "SEMANTIC_SIMILARITY",
+        "CLASSIFICATION",
+        "CLUSTERING",
+        "QUESTION_ANSWERING",
+        "FACT_VERIFICATION"
+      ],
+      "inputPrice": 0.025,
+      "deprecationDate": null
+    },
+    {
+      "provider": "vertexai",
+      "name": "text-embedding-005",
+      "maxInputTokensLength": 2048,
+      "maxInputCharactersLength": null,
+      "inputModalities": [
+        "TEXT"
+      ],
+      "dimensions": [
+        768,
+        512,
+        256
+      ],
+      "isAutoTruncateSupported": false,
+      "isTitleSupported": true,
+      "supportedTaskTypes": [
+        "RETRIEVAL_QUERY",
+        "RETRIEVAL_DOCUMENT",
+        "SEMANTIC_SIMILARITY",
+        "CLASSIFICATION",
+        "CLUSTERING",
+        "QUESTION_ANSWERING",
+        "FACT_VERIFICATION"
+      ],
+      "inputPrice": 0.025,
+      "deprecationDate": null
+    }
+  ]
+}
+
+Your JSON confirms that the Capgemini AI Gateway lists seven text embedding models across Amazon Bedrock, OpenAI, and Google Vertex AI.
+
+Embedding Models API Reference
+Provider	Model ID	Max input tokens	Dimensions	Input price*
+Amazon Bedrock	amazon.titan-embed-text-v1	8,192	1536	0.10
+Amazon Bedrock	amazon.titan-embed-text-v2:0	8,192	1024, 512, 256	0.02
+OpenAI	text-embedding-ada-002	8,191	1536	0.10
+OpenAI	text-embedding-3-small	8,191	1536, 1024, 512, 256	0.02
+Google Vertex AI	gemini-embedding-001	2,048	3072, 1536, 1024, 512, 256	0.15
+Google Vertex AI	text-multilingual-embedding-002	2,048	768, 512, 256	0.025
+Google Vertex AI	text-embedding-005	2,048	768, 512, 256	0.025
+Prices are reproduced from inputPrice. The JSON does not specify currency or billing unit.
+
+Additional capabilities
+Capability	Details
+Input modality	Text only
+Maximum input characters	50,000 for Amazon models; unspecified for others
+Automatic truncation	Supported by gemini-embedding-001 only
+Title support	Supported by all three Vertex AI models
+Retrieval queries	Supported by all seven models
+Retrieval documents	Explicitly supported by Vertex AI models
+Semantic similarity	Explicitly supported by Vertex AI models
+Classification and clustering	Explicitly supported by Vertex AI models
+Deprecation dates
+text-embedding-ada-002: April 15, 2027
+text-embedding-3-small: April 15, 2027
+gemini-embedding-001: May 14, 2028
+Other models: No deprecation date specified.
+Recommendation for your Basel 3.1 POC
+For your regulatory document RAG pipeline:
+
+Recommended starting model: amazon.titan-embed-text-v2:0
+
+Reasons:
+
+Supports up to 8,192 input tokens.
+Offers 256, 512, and 1024-dimensional embeddings.
+Has a relatively low listed input price of 0.02.
+Has no specified deprecation date.
+For ChromaDB, start with 1024 dimensions and use the same embedding model and dimensions for document indexing and query retrieval.
+
+Information still required
+The JSON confirms model catalog availability but does not establish:
+
+Exact embedding API endpoint
+Required embedding request payload
+Actual embedding response format
+Rate limits and quotas
+Currency and pricing unit
+Successful access using your API credentials
+Conclusion: Embedding model availability is confirmed from the catalog. Actual API invocation still needs validation.
